@@ -188,9 +188,9 @@ Featureflip.bool_variation("my-feature", { "user_id" => "123" }, false) # same c
 The client is closed when the process exits. For Puma cluster mode, Unicorn and Passenger, respawn the background threads in each worker:
 
 ```ruby
-# config/puma.rb
-on_worker_boot do
-  Featureflip.restart
+# config/puma.rb (on Puma 6 and earlier the hook is on_worker_boot)
+before_worker_boot do
+  Featureflip.restart if defined?(Featureflip) && Featureflip.default_client
 end
 ```
 
@@ -202,7 +202,7 @@ end
 - **Test support** - `for_testing` factory for deterministic unit tests
 - **Thread-safe** - Mutex-protected flag store and event queue
 - **Fork-safe** - `restart` method for Puma/Unicorn/Passenger worker processes
-- **Zero runtime dependencies** - Uses only Ruby stdlib (`net/http`, `digest/md5`)
+- **No HTTP gem** - Uses Ruby stdlib (`net/http`, `digest/md5`), plus the `logger` gem
 - **OpenFeature** - use the [featureflip-openfeature](https://featureflip.io/docs/integrations/openfeature/#ruby) provider
 
 ## Requirements

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.16.1 — 2026-12-22
+
+### Added
+
+- A benchmark you can run from this repository: `bundle exec ruby benchmarks/evaluation.rb`. It times in-process flag evaluation on five flags, from a plain boolean to one gated on prerequisites, and prints the median and p99 for each. Results are at https://featureflip.io/docs/sdks/benchmarks/. The gem itself has no functional changes.
+
+### Changed
+
+- The README's Puma example now uses `before_worker_boot`, the hook name on Puma 7, and restarts the client only when one exists.
+
 ## 2.16.0 — 2026-11-18
 
 ### Added
